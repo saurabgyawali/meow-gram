@@ -5,18 +5,72 @@ About Cats on Skis
 {% endblock %}
 
 {% block content %}
-<h3>About Cats on Skis</h3>
+<section class="profile-card">
+    <div class="profile-banner"></div>
 
-<p>
-We love Cats on Skis! This is the absolute best place to find information about cats on skis.
-</p>
+    <div class="profile-main">
+        <div class="profile-photo-wrap">
+            <img class="profile-photo" src="{{ url_for('images', image='slalom-sammy') }}" alt="Slalom Sammy">
+        </div>
 
-<h3>Your Authors</h3>
+        <div class="profile-copy">
+            <div class="profile-topline">
+                <h2>@catsonskis</h2>
+                <button class="follow-btn big-follow" type="button">Follow</button>
+            </div>
 
-<p>
-Slalom Sammy 
-<img src="{{ url_for('images', image='slalom-sammy') }}">
-</p>
+            <div class="profile-stats">
+                <div><strong>128</strong><span>posts</span></div>
+                <div><strong>18.4k</strong><span>followers</span></div>
+                <div><strong>211</strong><span>following</span></div>
+            </div>
 
+            <p class="profile-bio">
+                We love Cats on Skis. This is the best place to find slope-side cat content, stylish winter posts, and tiny champions doing huge tricks.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="info-grid">
+    <article class="info-card">
+        <h3>What this site is</h3>
+        <p>
+            A cat-themed wiki turned into a warm social-style experience. It now has a strong top bar, story strip, feed cards, profile sections, hover polish, and interactive actions.
+        </p>
+    </article>
+
+    <article class="info-card">
+        <h3>Your author</h3>
+        <div class="author-card">
+            <img src="{{ url_for('images', image='slalom-sammy') }}" alt="Slalom Sammy">
+            <div>
+                <strong>Slalom Sammy</strong>
+                <p>
+                    Snow legend. Mountain critic. Professional pose expert. Known for elegant turns and dramatic après-ski entrances.
+                </p>
+            </div>
+        </div>
+    </article>
+
+    <article class="info-card">
+        <h3>Community energy</h3>
+        <ul class="clean-list">
+            <li>Modern feed layout</li>
+            <li>Responsive laptop and mobile design</li>
+            <li>Like, save, share, and comment interactions</li>
+            <li>Instagram-inspired rhythm with your own branding</li>
+        </ul>
+    </article>
+
+    <article class="info-card">
+        <h3>Fun facts</h3>
+        <div class="fact-pills">
+            <span>🐾 100% cat approved</span>
+            <span>🎿 built for powder lovers</span>
+            <span>💛 yellow palette only</span>
+            <span>✨ clean and minimal</span>
+        </div>
+    </article>
+</section>
 {% endblock %}
-

@@ -1,36 +1,301 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <head>
-        <title>{% block page_name %}{{ page_name }}{% endblock %}</title>
-        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    </head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block page_name %}{{ page_name }}{% endblock %} | Cats on Skis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
 </head>
 
 <body>
-    <!-- The below tag is using Bulma CSS. Try replacing line 14 with line 13. -->
-    <!-- <div class="has-text-success-dark is-size-4  has-text-weight-medium"> -->
-    <div>
-        <a href="{{ url_for('home') }}">
-            Home
-        </a>
-        &nbsp;&nbsp;
-        <a href="{{ url_for('all_pages') }}">
-            Pages
-        </a>
-        &nbsp;&nbsp;
-        <a href="{{ url_for('about') }}">
-            About
-        </a>
+    <div class="site-glow site-glow-1"></div>
+    <div class="site-glow site-glow-2"></div>
+
+    <header class="topbar">
+        <div class="brand-wrap">
+            <div class="brand-mark">🐾</div>
+            <div>
+                <div class="brand-name">Cats on Skis</div>
+                <div class="brand-tag">powder, paws, and perfect landings</div>
+            </div>
+        </div>
+
+        <label class="search-wrap" aria-label="Search">
+            <span class="search-icon">⌕</span>
+            <input type="text" placeholder="Search cats, slopes, tricks..." />
+        </label>
+
+        <nav class="top-nav">
+            <a href="{{ url_for('home') }}" class="nav-pill" data-route="/">Home</a>
+            <a href="{{ url_for('all_pages') }}" class="nav-pill" data-route="/pages">Explore</a>
+            <a href="{{ url_for('about') }}" class="nav-pill" data-route="/about">About</a>
+        </nav>
+    </header>
+
+    <div class="app-layout">
+        <aside class="left-rail">
+            <section class="rail-card profile-mini">
+                <div class="mini-avatar">🐱</div>
+                <div>
+                    <h3>catsonskis</h3>
+                    <p>Yellow mountain feed for snow cats.</p>
+                </div>
+            </section>
+
+            <section class="rail-card menu-card">
+                <a href="{{ url_for('home') }}" class="rail-link">🏠 Feed</a>
+                <a href="{{ url_for('all_pages') }}" class="rail-link">✨ Discover</a>
+                <a href="{{ url_for('about') }}" class="rail-link">💛 About</a>
+                <a href="#" class="rail-link">🎿 Reels</a>
+                <a href="#" class="rail-link">🔔 Notifications</a>
+                <a href="#" class="rail-link">📩 Messages</a>
+            </section>
+
+            <section class="rail-card">
+                <h4>Today on the mountain</h4>
+                <div class="tiny-stat">
+                    <span>Trending trick</span>
+                    <strong>Backflip tail wag</strong>
+                </div>
+                <div class="tiny-stat">
+                    <span>Warmest slope</span>
+                    <strong>Buttercup Ridge</strong>
+                </div>
+                <div class="tiny-stat">
+                    <span>Top vibe</span>
+                    <strong>Sunny minimal glam</strong>
+                </div>
+            </section>
+        </aside>
+
+        <main class="feed">
+            <section class="hero-card">
+                <div class="hero-copy">
+                    <span class="hero-chip">CAT SOCIAL • WINTER EDITION</span>
+                    <h1>{{ self.page_name()|striptags|trim }}</h1>
+                    <p>{{ page_content if page_content else "A warm, modern social feed made for cats who ski like icons." }}</p>
+                </div>
+                <div class="hero-orb">
+                    <div class="hero-orb-inner">⛷️🐈</div>
+                </div>
+            </section>
+
+            <section class="stories">
+                <button class="story-card active" type="button">
+                    <span class="story-avatar">🐱</span>
+                    <span>Your Feed</span>
+                </button>
+
+                <button class="story-card" type="button">
+                    <span class="story-avatar">🎿</span>
+                    <span>Powder Paws</span>
+                </button>
+
+                <button class="story-card" type="button">
+                    <span class="story-avatar">😼</span>
+                    <span>Slalom Sammy</span>
+                </button>
+
+                <button class="story-card" type="button">
+                    <span class="story-avatar">❄️</span>
+                    <span>Snow Whiskers</span>
+                </button>
+
+                <button class="story-card" type="button">
+                    <span class="story-avatar">🌞</span>
+                    <span>Sunny Slope</span>
+                </button>
+
+                <button class="story-card" type="button">
+                    <span class="story-avatar">🛷</span>
+                    <span>Après Cats</span>
+                </button>
+            </section>
+
+            {% block content %}
+            <article class="post-card" data-post>
+                <div class="post-head">
+                    <div class="post-user">
+                        <div class="avatar avatar-gold">😼</div>
+                        <div>
+                            <strong>slalom_sammy</strong>
+                            <p>Buttercup Ridge • just now</p>
+                        </div>
+                    </div>
+                    <button class="ghost-btn" type="button">•••</button>
+                </div>
+
+                <div class="post-media gradient-one" data-like-target>
+                    <span class="media-pill">Featured Run</span>
+                    <div class="media-main-emoji">⛷️🐈</div>
+                    <div class="media-text">
+                        <strong>Peak drip, soft snow, clean landing.</strong>
+                        <span>{{ page_content if page_content else "Welcome to the Wiki!" }}</span>
+                    </div>
+                    <div class="heart-pop" aria-hidden="true">♥</div>
+                </div>
+
+                <div class="post-actions">
+                    <div class="action-group">
+                        <button class="action-btn like-btn" type="button" data-action="like" aria-label="Like post">
+                            <span class="action-icon">♡</span>
+                        </button>
+                        <button class="action-btn" type="button" data-action="comment" aria-label="Comment on post">
+                            <span class="action-icon">💬</span>
+                        </button>
+                        <button class="action-btn" type="button" data-action="share" aria-label="Share post">
+                            <span class="action-icon">✈</span>
+                        </button>
+                    </div>
+
+                    <button class="action-btn save-btn" type="button" data-action="save" aria-label="Save post">
+                        <span class="action-icon">🔖</span>
+                    </button>
+                </div>
+
+                <div class="post-body">
+                    <div class="likes-line"><strong data-like-count data-likes="1284">1,284</strong> likes</div>
+                    <p class="caption-line">
+                        <strong>slalom_sammy</strong>
+                        Soft yellow aesthetic, fresh snow, and zero fear.
+                    </p>
+
+                    <div class="comment-preview">View all 24 comments</div>
+
+                    <form class="comment-box" action="#" method="post">
+                        <input type="text" placeholder="Add a comment..." />
+                        <button type="button">Post</button>
+                    </form>
+                </div>
+            </article>
+
+            <article class="post-card" data-post>
+                <div class="post-head">
+                    <div class="post-user">
+                        <div class="avatar avatar-cream">🐾</div>
+                        <div>
+                            <strong>powder_paws</strong>
+                            <p>Golden Bowl • 12 min ago</p>
+                        </div>
+                    </div>
+                    <button class="ghost-btn" type="button">•••</button>
+                </div>
+
+                <div class="post-media gradient-two" data-like-target>
+                    <span class="media-pill">Mountain Mood</span>
+                    <div class="media-main-emoji">🌤️🐈‍⬛</div>
+                    <div class="media-text">
+                        <strong>When the light hits just right.</strong>
+                        <span>Minimal. Bright. A little dramatic.</span>
+                    </div>
+                    <div class="heart-pop" aria-hidden="true">♥</div>
+                </div>
+
+                <div class="post-actions">
+                    <div class="action-group">
+                        <button class="action-btn like-btn" type="button" data-action="like" aria-label="Like post">
+                            <span class="action-icon">♡</span>
+                        </button>
+                        <button class="action-btn" type="button" data-action="comment" aria-label="Comment on post">
+                            <span class="action-icon">💬</span>
+                        </button>
+                        <button class="action-btn" type="button" data-action="share" aria-label="Share post">
+                            <span class="action-icon">✈</span>
+                        </button>
+                    </div>
+
+                    <button class="action-btn save-btn" type="button" data-action="save" aria-label="Save post">
+                        <span class="action-icon">🔖</span>
+                    </button>
+                </div>
+
+                <div class="post-body">
+                    <div class="likes-line"><strong data-like-count data-likes="964">964</strong> likes</div>
+                    <p class="caption-line">
+                        <strong>powder_paws</strong>
+                        Styled like a clean social feed, built like a real website.
+                    </p>
+
+                    <div class="comment-preview">View all 8 comments</div>
+
+                    <form class="comment-box" action="#" method="post">
+                        <input type="text" placeholder="Add a comment..." />
+                        <button type="button">Post</button>
+                    </form>
+                </div>
+            </article>
+            {% endblock %}
+        </main>
+
+        <aside class="right-rail">
+            <section class="rail-card stat-card">
+                <h4>Community pulse</h4>
+                <div class="stat-row">
+                    <span>Daily likes</span>
+                    <strong>18.4k</strong>
+                </div>
+                <div class="stat-row">
+                    <span>Shared runs</span>
+                    <strong>302</strong>
+                </div>
+                <div class="stat-row">
+                    <span>Saved posts</span>
+                    <strong>4.9k</strong>
+                </div>
+            </section>
+
+            <section class="rail-card">
+                <h4>Suggested cats</h4>
+                <div class="suggestion-item">
+                    <div class="suggestion-user">
+                        <div class="avatar avatar-gold">🐈</div>
+                        <div>
+                            <strong>mogul_milo</strong>
+                            <p>Style icon</p>
+                        </div>
+                    </div>
+                    <button class="follow-btn" type="button">Follow</button>
+                </div>
+
+                <div class="suggestion-item">
+                    <div class="suggestion-user">
+                        <div class="avatar avatar-cream">😺</div>
+                        <div>
+                            <strong>alpine_amber</strong>
+                            <p>Sunset rider</p>
+                        </div>
+                    </div>
+                    <button class="follow-btn" type="button">Follow</button>
+                </div>
+
+                <div class="suggestion-item">
+                    <div class="suggestion-user">
+                        <div class="avatar avatar-soft">🐆</div>
+                        <div>
+                            <strong>whisker_flip</strong>
+                            <p>Jump specialist</p>
+                        </div>
+                    </div>
+                    <button class="follow-btn" type="button">Follow</button>
+                </div>
+            </section>
+
+            <section class="rail-card note-card">
+                <h4>Design vibe</h4>
+                <p>
+                    This is intentionally social-app inspired, but customized for your cat ski wiki with a soft yellow visual system and responsive layout.
+                </p>
+            </section>
+        </aside>
     </div>
 
-    <!-- The below tag is using Bulma CSS. Try replacing line 30 with line 29. -->
-    <!-- <div class="content"> -->
-    <div>
-        {% block content %}{{ page_content }}{% endblock %}
-    </div>
+    <nav class="mobile-nav">
+        <a href="{{ url_for('home') }}" data-route="/">🏠<span>Home</span></a>
+        <a href="{{ url_for('all_pages') }}" data-route="/pages">✨<span>Explore</span></a>
+        <a href="{{ url_for('about') }}" data-route="/about">💛<span>About</span></a>
+    </nav>
 
+    <div class="toast" id="toast"></div>
 </body>
-
 </html>

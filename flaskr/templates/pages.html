@@ -1,16 +1,36 @@
 {% extends "main.html" %}
 
 {% block page_name %}
-Wiki Pages
+Explore Wiki Pages
 {% endblock %}
 
 {% block content %}
-<h3>Pages contained in this Wiki</h3>
-<ul>
+<section class="explore-header-card">
+    <div>
+        <h2>Discover every page</h2>
+        <p>
+            Browse all wiki entries like a clean social explore screen. Each card jumps directly to a page.
+        </p>
+    </div>
+    <a href="{{ url_for('home') }}" class="primary-link-btn">Back to Feed</a>
+</section>
+
+<section class="explore-grid">
     {% for page in all_pages %}
-    <li><a href="{{ url_for('pages', name=page) }}">{{page}}</a></li>
+    <article class="explore-card">
+        <div class="explore-thumb">
+            <span>🐈</span>
+        </div>
+
+        <div class="explore-card-body">
+            <small>Wiki Entry</small>
+            <h3>{{ page|replace("-", " ")|title }}</h3>
+            <p>
+                Open this page to view the content in the new cat-social layout.
+            </p>
+            <a class="explore-link" href="{{ url_for('pages', name=page) }}">Open page →</a>
+        </div>
+    </article>
     {% endfor %}
-</ul>
-
+</section>
 {% endblock %}
-
